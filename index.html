@@ -170,13 +170,14 @@
     .card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
     .discount-badge { position: absolute; top: 10px; left: 10px; background: var(--blue); color: #fff; font-size: 0.68rem; font-weight: 800; padding: 3px 7px; border-radius: 4px; z-index: 2; }
     .wish-btn { position: absolute; top: 8px; right: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.92rem; z-index: 2; }
-    .img-wrap { width: 100%; height: 130px; display: flex; align-items: center; justify-content: center; background: var(--surface-alt); border-radius: 8px; margin-bottom: 10px; font-size: 3.3rem; cursor: pointer; overflow: hidden; }
+    .img-wrap { width: 100%; height: 136px; display: flex; align-items: center; justify-content: center; background: var(--surface-alt); border-radius: 8px; margin-bottom: 10px; cursor: pointer; overflow: hidden; }
     .img-wrap img { width: 100%; height: 100%; object-fit: cover; }
     .meta-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 4px; flex-wrap: wrap; }
     .eta-pill { background: var(--surface-alt); border: 1px solid var(--border); font-size: 0.66rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
     .stock-pill { font-size: 0.66rem; font-weight: 700; color: #b45309; }
     .rating-pill { font-size: 0.72rem; font-weight: 700; color: #d97706; }
-    .card h3 { font-size: 0.92rem; font-weight: 700; line-height: 1.3; margin-bottom: 3px; cursor: pointer; }
+    .card h3 { font-size: 0.92rem; font-weight: 700; line-height: 1.3; margin-bottom: 2px; cursor: pointer; }
+    .kn-name { font-size: 0.76rem; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
     .unit { font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; }
     .card-footer { margin-top: auto; display: flex; justify-content: space-between; align-items: center; }
     .price { font-size: 1rem; font-weight: 800; display: block; }
@@ -260,7 +261,7 @@
 
       <div class="search-box">
         <span>🔍</span>
-        <input type="text" id="search-input" placeholder='Search combos, milk, rice, snacks, soap...' oninput="renderProducts()" />
+        <input type="text" id="search-input" placeholder='Search masalas, spices, scrunchies, milk, combos...' oninput="renderProducts()" />
       </div>
 
       <div class="header-actions">
@@ -275,12 +276,12 @@
   <div class="container">
     <div class="hero">
       <div>
-        <h2>Ashwini Food Cart – Daily Essentials &amp; Combos</h2>
-        <p>Fresh food, value combo packs, groceries, dairy, cleaning &amp; personal care—with full checkout, payment links &amp; instant WhatsApp invoicing.</p>
+        <h2>Ashwini Food Cart – Daily Essentials, Spices &amp; Accessories</h2>
+        <p>Fresh kitchen batches, Kannada-labeled masala powders &amp; whole spices, hair accessories, groceries, and value combos.</p>
       </div>
       <div class="hero-badges">
         <div class="hero-badge">FREE delivery above ₹299</div>
-        <div class="hero-badge">Save up to 22% on Combos</div>
+        <div class="hero-badge">28 Added Catalog Items</div>
       </div>
     </div>
 
@@ -311,7 +312,7 @@
     <div class="footer-inner">
       <div>
         <h4>Ashwini Food Cart</h4>
-        <p>Daily-use essentials, fresh kitchen batches, and combo packs with transparent billing.</p>
+        <p>Daily-use essentials, fresh kitchen batches, spices, and accessories with transparent billing.</p>
       </div>
       <div>
         <h4>Payments &amp; Support</h4>
@@ -331,7 +332,6 @@
     <span>Checkout &rarr;</span>
   </div>
 
-  <!-- Cart & Full Customer Details Drawer -->
   <div class="overlay" id="cart-overlay" onclick="if(event.target===this) closeDrawer('cart-overlay')">
     <div class="drawer">
       <div class="drawer-header">
@@ -346,7 +346,6 @@
     </div>
   </div>
 
-  <!-- Wishlist Drawer -->
   <div class="overlay" id="wish-overlay" onclick="if(event.target===this) closeDrawer('wish-overlay')">
     <div class="drawer">
       <div class="drawer-header">
@@ -357,7 +356,6 @@
     </div>
   </div>
 
-  <!-- Order History Drawer -->
   <div class="overlay" id="orders-overlay" onclick="if(event.target===this) closeDrawer('orders-overlay')">
     <div class="drawer">
       <div class="drawer-header">
@@ -368,38 +366,71 @@
     </div>
   </div>
 
-  <!-- Modal (Quick View / Invoice) -->
   <div class="overlay center" id="modal-overlay" onclick="if(event.target===this) closeModal()">
     <div class="modal-box" id="modal-content"></div>
   </div>
 
   <script>
-    // =========================================================
-    // CONFIGURE YOUR STORE LINKS & DETAILS HERE
-    // =========================================================
     const CONFIG = {
       storeName: "Ashwini Food Cart",
-      whatsappNumber: "919876543210",          // 91 + 10-digit number
-      upiId: "ashwinifoodcart@upi",              // Your UPI ID
-      paymentLink: "https://rzp.io/l/your-link", // Razorpay / Instamojo / PayU link
+      whatsappNumber: "919876543210",
+      upiId: "ashwinifoodcart@upi",
+      paymentLink: "https://rzp.io/l/your-link",
       instagramUrl: "https://instagram.com/",
       facebookUrl: "https://facebook.com/",
       youtubeUrl: "https://youtube.com/"
     };
 
+    function makeSvgImg(label, bg1, bg2, fg = "#ffffff") {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+        <rect width="400" height="300" fill="url(#g)"/>
+        <circle cx="200" cy="122" r="54" fill="rgba(255,255,255,0.18)"/>
+        <text x="200" y="138" text-anchor="middle" fill="${fg}" font-family="sans-serif" font-size="38" font-weight="900">AFC</text>
+        <text x="200" y="218" text-anchor="middle" fill="${fg}" font-family="sans-serif" font-size="22" font-weight="700">${label}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
     const products = [
-      { id: 1, name: "Morning Breakfast Combo", category: "Combos", unit: "Batter + Milk + Eggs", price: 125, mrp: 164, rating: 4.9, stock: "Fresh Batch", shelf: "2 Days", origin: "Ashwini Kitchen", desc: "1 kg Dosa Batter + 500 ml Toned Milk + 6 Farm Eggs.", icon: "🧺" },
-      { id: 2, name: "Monthly Home Care Saver", category: "Combos", unit: "Dishwash + Cleaner + Soap", price: 320, mrp: 455, rating: 4.8, stock: "Only 4 left", shelf: "24 Months", origin: "Bundle Pack", desc: "500 ml Dishwash Gel + 1 L Floor Cleaner + Pack of 4 Bath Soaps.", icon: "🎁" },
-      { id: 3, name: "Fresh Idli / Dosa Batter", category: "Fresh Food", unit: "1 kg", price: 65, mrp: 80, rating: 4.9, stock: "Fresh Batch", shelf: "3 Days", origin: "Made Daily", desc: "Stone-ground rice & urad dal batter.", icon: "🥞" },
-      { id: 4, name: "Fresh Toned Milk", category: "Dairy", unit: "500 ml", price: 27, mrp: 29, rating: 4.8, stock: "In Stock", shelf: "2 Days", origin: "Local Dairy", desc: "Pasteurized daily toned milk.", icon: "🥛" },
-      { id: 5, name: "Farm Fresh Eggs", category: "Dairy", unit: "6 pcs", price: 48, mrp: 55, rating: 4.7, stock: "In Stock", shelf: "10 Days", origin: "Farm Direct", desc: "Quality-checked protein-rich eggs.", icon: "🥚" },
-      { id: 6, name: "Organic Toor Dal", category: "Groceries", unit: "1 kg", price: 165, mrp: 195, rating: 4.6, stock: "In Stock", shelf: "6 Months", origin: "Karnataka Farms", desc: "Unpolished toor dal for daily meals.", icon: "🫘" },
-      { id: 7, name: "Sunflower Cooking Oil", category: "Groceries", unit: "1 L", price: 142, mrp: 170, rating: 4.5, stock: "In Stock", shelf: "9 Months", origin: "Refined Pure", desc: "Light cooking oil with Vitamins A & D.", icon: "🫗" },
-      { id: 8, name: "Premium Basmati Rice", category: "Groceries", unit: "1 kg", price: 118, mrp: 145, rating: 4.8, stock: "In Stock", shelf: "12 Months", origin: "Aged Grains", desc: "Aromatic long-grain basmati rice.", icon: "🍚" },
-      { id: 9, name: "Fresh Tomatoes", category: "Vegetables", unit: "500 g", price: 24, mrp: 35, rating: 4.6, stock: "Fresh Batch", shelf: "4 Days", origin: "Direct Farm", desc: "Ripe red tomatoes handpicked daily.", icon: "🍅" },
-      { id: 10, name: "Masala Mixture Snack", category: "Snacks", unit: "250 g", price: 65, mrp: 80, rating: 4.9, stock: "Only 6 left", shelf: "45 Days", origin: "Ashwini Kitchen", desc: "Crunchy spicy mixture with peanuts.", icon: "🥨" },
-      { id: 11, name: "Liquid Dishwash Gel", category: "Cleaning", unit: "500 ml", price: 105, mrp: 125, rating: 4.7, stock: "In Stock", shelf: "24 Months", origin: "Lemon Fresh", desc: "Grease-cutting utensil gel.", icon: "🧴" },
-      { id: 12, name: "Aloe Bath Soap (Pack of 4)", category: "Personal Care", unit: "4 x 100g", price: 148, mrp: 180, rating: 4.7, stock: "In Stock", shelf: "24 Months", origin: "Herbal Care", desc: "Moisturizing herbal bathing bars.", icon: "🧼" }
+      // Existing essentials
+      { id: 1, name: "Morning Breakfast Combo", kn: "", category: "Combos", unit: "Batter + Milk + Eggs", price: 125, mrp: 164, rating: 4.9, stock: "Fresh Batch", shelf: "2 Days", origin: "Ashwini Kitchen", desc: "1 kg Dosa Batter + 500 ml Toned Milk + 6 Farm Eggs.", img: makeSvgImg("Breakfast Combo", "#0c831f", "#16a34a") },
+      { id: 2, name: "Monthly Home Care Saver", kn: "", category: "Combos", unit: "Dishwash + Cleaner + Soap", price: 320, mrp: 455, rating: 4.8, stock: "Only 4 left", shelf: "24 Months", origin: "Bundle Pack", desc: "500 ml Dishwash Gel + 1 L Floor Cleaner + Pack of 4 Bath Soaps.", img: makeSvgImg("Home Saver", "#2563eb", "#0d9488") },
+      { id: 3, name: "Fresh Idli / Dosa Batter", kn: "", category: "Fresh Food", unit: "1 kg", price: 65, mrp: 80, rating: 4.9, stock: "Fresh Batch", shelf: "3 Days", origin: "Made Daily", desc: "Stone-ground rice & urad dal batter.", img: makeSvgImg("Dosa Batter", "#d97706", "#f59e0b") },
+      { id: 4, name: "Fresh Toned Milk", kn: "", category: "Dairy", unit: "500 ml", price: 27, mrp: 29, rating: 4.8, stock: "In Stock", shelf: "2 Days", origin: "Local Dairy", desc: "Pasteurized daily toned milk.", img: makeSvgImg("Toned Milk", "#0284c7", "#38bdf8") },
+      { id: 5, name: "Farm Fresh Eggs", kn: "", category: "Dairy", unit: "6 pcs", price: 48, mrp: 55, rating: 4.7, stock: "In Stock", shelf: "10 Days", origin: "Farm Direct", desc: "Quality-checked protein-rich eggs.", img: makeSvgImg("Farm Eggs", "#ca8a04", "#eab308") },
+      { id: 6, name: "Organic Toor Dal", kn: "", category: "Groceries", unit: "1 kg", price: 165, mrp: 195, rating: 4.6, stock: "In Stock", shelf: "6 Months", origin: "Karnataka Farms", desc: "Unpolished toor dal for daily meals.", img: makeSvgImg("Toor Dal", "#b45309", "#f59e0b") },
+      { id: 7, name: "Sunflower Cooking Oil", kn: "", category: "Groceries", unit: "1 L", price: 142, mrp: 170, rating: 4.5, stock: "In Stock", shelf: "9 Months", origin: "Refined Pure", desc: "Light cooking oil with Vitamins A & D.", img: makeSvgImg("Cooking Oil", "#d97706", "#facc15") },
+      { id: 8, name: "Premium Basmati Rice", kn: "", category: "Groceries", unit: "1 kg", price: 118, mrp: 145, rating: 4.8, stock: "In Stock", shelf: "12 Months", origin: "Aged Grains", desc: "Aromatic long-grain basmati rice.", img: makeSvgImg("Basmati Rice", "#475569", "#94a3b8") },
+      { id: 9, name: "Fresh Tomatoes", kn: "", category: "Vegetables", unit: "500 g", price: 24, mrp: 35, rating: 4.6, stock: "Fresh Batch", shelf: "4 Days", origin: "Direct Farm", desc: "Ripe red tomatoes handpicked daily.", img: makeSvgImg("Tomatoes", "#dc2626", "#f87171") },
+      { id: 10, name: "Masala Mixture Snack", kn: "", category: "Snacks", unit: "250 g", price: 65, mrp: 80, rating: 4.9, stock: "Only 6 left", shelf: "45 Days", origin: "Ashwini Kitchen", desc: "Crunchy spicy mixture with peanuts.", img: makeSvgImg("Mixture", "#c2410c", "#fb923c") },
+      { id: 11, name: "Liquid Dishwash Gel", kn: "", category: "Cleaning", unit: "500 ml", price: 105, mrp: 125, rating: 4.7, stock: "In Stock", shelf: "24 Months", origin: "Lemon Fresh", desc: "Grease-cutting utensil gel.", img: makeSvgImg("Dishwash Gel", "#0d9488", "#2dd4bf") },
+      { id: 12, name: "Aloe Bath Soap (Pack of 4)", kn: "", category: "Personal Care", unit: "4 x 100g", price: 148, mrp: 180, rating: 4.7, stock: "In Stock", shelf: "24 Months", origin: "Herbal Care", desc: "Moisturizing herbal bathing bars.", img: makeSvgImg("Bath Soaps", "#059669", "#34d399") },
+
+      // Hair Accessories from uploaded photos
+      { id: 13, name: "Black Elastic Hair Bands", kn: "ಕಪ್ಪು ಹೇರ್ ಬ್ಯಾಂಡ್", category: "Hair Accessories", unit: "Pack of 25", price: 45, mrp: 60, rating: 4.8, stock: "In Stock", shelf: "Long Life", origin: "Batch Photo", desc: "Stretchable everyday black hair elastics.", img: "images/black-hair-bands.jpeg", fallback: makeSvgImg("Black Bands", "#111827", "#374151") },
+      { id: 14, name: "White Elastic Hair Bands", kn: "ಬಿಳಿ ಹೇರ್ ಬ್ಯಾಂಡ್", category: "Hair Accessories", unit: "Pack of 50", price: 60, mrp: 85, rating: 4.7, stock: "In Stock", shelf: "Long Life", origin: "Batch Photo", desc: "Soft white elastic hair bands for school & daily use.", img: "images/white-hair-bands.jpeg", fallback: makeSvgImg("White Bands", "#64748b", "#cbd5e1") },
+      { id: 15, name: "Satin Scrunchies (Assorted)", kn: "ಸ್ಯಾಟಿನ್ ಸ್ಕ್ರಂಚೀಸ್", category: "Hair Accessories", unit: "Pack of 8", price: 120, mrp: 165, rating: 4.9, stock: "Fresh Batch", shelf: "Long Life", origin: "Batch Photo", desc: "Glossy satin scrunchies in maroon, green, gold & rose shades.", img: "images/satin-scrunchies.jpeg", fallback: makeSvgImg("Scrunchies", "#7c3aed", "#db2777") },
+
+      // Masala Powders (ಕೆಲವು ಮಸಾಲೆ ಪುಡಿಗಳು)
+      { id: 16, name: "Chilli Powder", kn: "ಮೆಣಸಿನಕಾಯಿ ಪುಡಿ", category: "Masala Powders", unit: "250 g", price: 78, mrp: 95, rating: 4.8, stock: "In Stock", shelf: "9 Months", origin: "Spice Chart", desc: "Vibrant red chilli powder for curries & tadka.", img: "images/chilli-powder.jpeg", fallback: makeSvgImg("Chilli Powder", "#b91c1c", "#ef4444") },
+      { id: 17, name: "Coriander Powder", kn: "ಧನಿಯಾ ಪುಡಿ", category: "Masala Powders", unit: "250 g", price: 64, mrp: 80, rating: 4.7, stock: "In Stock", shelf: "9 Months", origin: "Spice Chart", desc: "Aromatic roasted coriander seed powder.", img: "images/coriander-powder.jpeg", fallback: makeSvgImg("Coriander", "#65a30d", "#a3e635") },
+      { id: 18, name: "Cumin Powder", kn: "ಜೀರಿಗೆ ಪುಡಿ", category: "Masala Powders", unit: "200 g", price: 72, mrp: 90, rating: 4.7, stock: "In Stock", shelf: "9 Months", origin: "Spice Chart", desc: "Freshly ground cumin powder.", img: "images/cumin-powder.jpeg", fallback: makeSvgImg("Cumin Powder", "#92400e", "#d97706") },
+      { id: 19, name: "Turmeric Powder", kn: "ಅರಿಶಿನ ಪುಡಿ", category: "Masala Powders", unit: "200 g", price: 56, mrp: 70, rating: 4.9, stock: "In Stock", shelf: "12 Months", origin: "Spice Chart", desc: "High-curcumin turmeric powder.", img: "images/turmeric-powder.jpeg", fallback: makeSvgImg("Turmeric", "#ca8a04", "#facc15") },
+      { id: 20, name: "Garam Masala", kn: "ಗರಂ ಮಸಾಲಾ", category: "Masala Powders", unit: "100 g", price: 68, mrp: 85, rating: 4.8, stock: "In Stock", shelf: "9 Months", origin: "Spice Chart", desc: "Balanced whole-spice blend for gravies.", img: "images/garam-masala.jpeg", fallback: makeSvgImg("Garam Masala", "#7c2d12", "#c2410c") },
+      { id: 21, name: "Sambar Powder", kn: "ಸಾಂಬಾರ್ ಪುಡಿ", category: "Masala Powders", unit: "250 g", price: 82, mrp: 100, rating: 4.9, stock: "Fresh Batch", shelf: "9 Months", origin: "Spice Chart", desc: "Karnataka-style sambar masala powder.", img: "images/sambar-powder.jpeg", fallback: makeSvgImg("Sambar Powder", "#9a3412", "#ea580c") },
+      { id: 22, name: "Rasam Powder", kn: "ರಸಂ ಪುಡಿ", category: "Masala Powders", unit: "100 g", price: 48, mrp: 60, rating: 4.7, stock: "In Stock", shelf: "9 Months", origin: "Spice Chart", desc: "Tangy & peppery rasam spice blend.", img: "images/rasam-powder.jpeg", fallback: makeSvgImg("Rasam Powder", "#b45309", "#f59e0b") },
+      { id: 23, name: "Pepper Powder", kn: "ಮೆಣಸಿನ ಪುಡಿ", category: "Masala Powders", unit: "100 g", price: 92, mrp: 115, rating: 4.8, stock: "In Stock", shelf: "12 Months", origin: "Spice Chart", desc: "Bold black pepper powder.", img: "images/pepper-powder.jpeg", fallback: makeSvgImg("Pepper Powder", "#1f2937", "#4b5563") },
+
+      // Whole Spices & Seeds
+      { id: 24, name: "Mace", kn: "ಜಾಪತ್ರೆ", category: "Whole Spices", unit: "50 g", price: 95, mrp: 120, rating: 4.7, stock: "In Stock", shelf: "12 Months", origin: "Spice Chart", desc: "Whole mace blades for biryani & masala.", img: "images/mace.jpeg", fallback: makeSvgImg("Mace", "#b45309", "#fbbf24") },
+      { id: 25, name: "Asafoetida", kn: "ಇಂಗು", category: "Whole Spices", unit: "50 g", price: 65, mrp: 80, rating: 4.8, stock: "In Stock", shelf: "18 Months", origin: "Spice Chart", desc: "Strong aromatic hing for tempering.", img: "images/asafoetida.jpeg", fallback: makeSvgImg("Asafoetida", "#a16207", "#eab308") },
+      { id: 26, name: "Poppy Seeds", kn: "ಗಸಗಸೆ", category: "Whole Spices", unit: "100 g", price: 135, mrp: 165, rating: 4.8, stock: "In Stock", shelf: "12 Months", origin: "Spice Chart", desc: "Culinary poppy seeds for gravies & sweets.", img: "images/poppy-seeds.jpeg", fallback: makeSvgImg("Poppy Seeds", "#334155", "#64748b") },
+      { id: 27, name: "Dry Ginger", kn: "ಒಣ ಶುಂಠಿ", category: "Whole Spices", unit: "100 g", price: 58, mrp: 75, rating: 4.6, stock: "In Stock", shelf: "12 Months", origin: "Spice Chart", desc: "Dried ginger roots for kashaya & masala.", img: "images/dry-ginger.jpeg", fallback: makeSvgImg("Dry Ginger", "#a16207", "#d6d3d1") },
+      { id: 28, name: "Garlic", kn: "ಬೆಳ್ಳುಳ್ಳಿ", category: "Whole Spices", unit: "250 g", price: 55, mrp: 70, rating: 4.7, stock: "In Stock", shelf: "15 Days", origin: "Spice Chart", desc: "Firm bulbs of kitchen garlic.", img: "images/garlic.jpeg", fallback: makeSvgImg("Garlic", "#78716c", "#e7e5e4") },
+      { id: 29, name: "Saffron", kn: "ಕೇಸರಿ", category: "Whole Spices", unit: "1 g", price: 180, mrp: 220, rating: 4.9, stock: "Only 6 left", shelf: "18 Months", origin: "Spice Chart", desc: "Premium saffron strands for desserts & milk.", img: "images/saffron.jpeg", fallback: makeSvgImg("Saffron", "#ea580c", "#facc15") },
+      { id: 30, name: "Carom Seeds", kn: "ಓಮ", category: "Whole Spices", unit: "100 g", price: 42, mrp: 55, rating: 4.7, stock: "In Stock", shelf: "12 Months", origin: "Spice Chart", desc: "Ajwain / carom seeds for parathas & digestion.", img: "images/carom-seeds.jpeg", fallback: makeSvgImg("Carom Seeds", "#4d7c0f", "#a3e635") },
+      { id: 31, name: "Sesame Seeds", kn: "ಎಳ್ಳು", category: "Whole Spices", unit: "250 g", price: 62, mrp: 78, rating: 4.8, stock: "In Stock", shelf: "12 Months", origin: "Spice Chart", desc: "White & roasted sesame seeds.", img: "images/sesame-seeds.jpeg", fallback: makeSvgImg("Sesame Seeds", "#ca8a04", "#fef08a") }
     ];
 
     const PROMOS = {
@@ -490,7 +521,7 @@
         const p = products.find(x => x.id === id);
         if (!p) return "";
         return `<div class="cart-card" style="display:flex;justify-content:space-between;align-items:center;">
-          <div><strong>${p.icon} ${p.name}</strong><br><small style="color:var(--muted)">${p.unit} • ₹${p.price}</small></div>
+          <div><strong>${p.name}</strong>${p.kn ? ` <small style="color:var(--muted)">(${p.kn})</small>` : ""}<br><small style="color:var(--muted)">${p.unit} • ₹${p.price}</small></div>
           <div style="display:flex;gap:6px;"><button class="add-btn" onclick="updateQty(${p.id},1)">+ Add</button><button class="mini-btn" onclick="toggleWish(${p.id})">✕</button></div>
         </div>`;
       }).join("");
@@ -510,20 +541,11 @@
       `).join("");
     }
 
-    function reorder(savedCart) {
-      cart = { ...savedCart };
-      saveAll();
-      renderProducts();
-      updateCartUI();
-      closeDrawer("orders-overlay");
-      openDrawer("cart-overlay");
-    }
-
     function renderProducts() {
       const q = document.getElementById("search-input").value.trim().toLowerCase();
       const sort = document.getElementById("sort-select").value;
       let list = products.filter(p => (activeCategory === "All" || p.category === activeCategory) &&
-        (p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)));
+        (p.name.toLowerCase().includes(q) || p.kn.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)));
 
       if (sort === "price-low") list.sort((a, b) => a.price - b.price);
       if (sort === "price-high") list.sort((a, b) => b.price - a.price);
@@ -535,17 +557,21 @@
         const qty = cart[p.id] || 0;
         const off = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
         const liked = wishlist.includes(p.id);
+        const fallbackAttr = p.fallback ? `onerror="this.onerror=null;this.src='${p.fallback}'"` : "";
         return `
           <div class="card">
             ${off > 0 ? `<span class="discount-badge">${off}% OFF</span>` : ""}
             <button class="wish-btn" onclick="toggleWish(${p.id})">${liked ? "❤️" : "🤍"}</button>
-            <div class="img-wrap" onclick="openQuickView(${p.id})">${p.icon}</div>
+            <div class="img-wrap" onclick="openQuickView(${p.id})">
+              <img src="${p.img}" alt="${p.name}" ${fallbackAttr} />
+            </div>
             <div class="meta-row">
               <span class="eta-pill">10 MINS</span>
               <span class="stock-pill">${p.stock}</span>
               <span class="rating-pill">★ ${p.rating}</span>
             </div>
             <h3 onclick="openQuickView(${p.id})">${p.name}</h3>
+            ${p.kn ? `<div class="kn-name">${p.kn}</div>` : ""}
             <p class="unit">${p.unit}</p>
             <div class="card-footer">
               <div><span class="price">₹${p.price}</span>${p.mrp > p.price ? `<span class="mrp">₹${p.mrp}</span>` : ""}</div>
@@ -561,10 +587,13 @@
     function openQuickView(id) {
       const p = products.find(x => x.id === id);
       if (!p) return;
+      const fallbackAttr = p.fallback ? `onerror="this.onerror=null;this.src='${p.fallback}'"` : "";
       document.getElementById("modal-content").innerHTML = `
         <button class="close-btn" style="position:absolute;top:10px;right:14px;" onclick="closeModal()">&times;</button>
-        <div style="font-size:3.5rem;text-align:center;background:var(--surface-alt);padding:16px;border-radius:12px;margin-bottom:10px;">${p.icon}</div>
-        <h3>${p.name} <span class="rating-pill">★ ${p.rating}</span></h3>
+        <div style="background:var(--surface-alt);border-radius:12px;overflow:hidden;margin-bottom:10px;height:210px;">
+          <img src="${p.img}" alt="${p.name}" ${fallbackAttr} style="width:100%;height:100%;object-fit:cover;" />
+        </div>
+        <h3>${p.name} ${p.kn ? `<small style="color:var(--muted)">(${p.kn})</small>` : ""} <span class="rating-pill">★ ${p.rating}</span></h3>
         <p style="font-size:0.84rem;color:var(--muted);margin:4px 0 8px;">${p.category} • ${p.unit} • ${p.stock}</p>
         <p style="font-size:0.9rem;line-height:1.45;">${p.desc}</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;font-size:0.82rem;">
@@ -576,6 +605,15 @@
           <button class="cart-header-btn" onclick="updateQty(${p.id},1);closeModal();">Add to Cart</button>
         </div>`;
       document.getElementById("modal-overlay").classList.add("open");
+    }
+
+    function reorder(savedCart) {
+      cart = { ...savedCart };
+      saveAll();
+      renderProducts();
+      updateCartUI();
+      closeDrawer("orders-overlay");
+      openDrawer("cart-overlay");
     }
 
     function updateQty(id, delta) {
@@ -616,10 +654,7 @@
       return { items, count, itemTotal, promoDiscount, delivery, grandTotal, totalSavings };
     }
 
-    function syncCustomerField(key, val) {
-      customer[key] = val;
-      saveAll();
-    }
+    function syncCustomerField(key, val) { customer[key] = val; saveAll(); }
 
     function detectLocation() {
       if (!navigator.geolocation) return alert("Geolocation not supported.");
@@ -632,10 +667,7 @@
       }, () => alert("Could not fetch GPS. Please type your landmark manually."));
     }
 
-    function copyUpi() {
-      navigator.clipboard?.writeText(CONFIG.upiId);
-      alert(`UPI ID copied: ${CONFIG.upiId}`);
-    }
+    function copyUpi() { navigator.clipboard?.writeText(CONFIG.upiId); alert(`UPI ID copied: ${CONFIG.upiId}`); }
 
     function updateCartUI() {
       const { items, count, itemTotal, promoDiscount, delivery, grandTotal, totalSavings } = getTotals();
@@ -652,7 +684,7 @@
 
       const itemsHtml = items.map(i => `
         <div class="cart-item">
-          <div style="flex:1;"><strong>${i.icon} ${i.name}</strong><br><small style="color:var(--muted)">${i.unit} • ₹${i.price} each</small></div>
+          <div style="flex:1;"><strong>${i.name}</strong><br><small style="color:var(--muted)">${i.unit} • ₹${i.price} each</small></div>
           <div class="stepper"><button onclick="updateQty(${i.id},-1)">−</button><span>${i.qty}</span><button onclick="updateQty(${i.id},1)">+</button></div>
         </div>`).join("");
 
@@ -716,7 +748,7 @@
     function buildInvoiceText(orderId) {
       const { items, itemTotal, promoDiscount, delivery, grandTotal } = getTotals();
       const c = customer;
-      const lines = [
+      return [
         `*${CONFIG.storeName.toUpperCase()} – ORDER INVOICE*`,
         `Order ID: ${orderId}`,
         ...items.map(i => `• ${i.name} (${i.unit}) × ${i.qty} = ₹${i.sub}`),
@@ -731,8 +763,7 @@
         `Address: ${c.house || ""}, ${c.street || ""}, ${c.city || ""} - ${c.pincode || ""}`,
         `Landmark: ${c.landmark || "-"}`,
         `Note: ${c.note || "-"}`
-      ].filter(Boolean);
-      return lines.join("\n");
+      ].filter(Boolean).join("\n");
     }
 
     function openInvoicePreview() {
@@ -759,7 +790,6 @@
       }
       const orderId = existingId || "AFC-" + Math.floor(100000 + Math.random() * 900000);
       const text = buildInvoiceText(orderId);
-
       orders.push({
         id: orderId,
         date: new Date().toLocaleString(),
